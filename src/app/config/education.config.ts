@@ -11,7 +11,7 @@ export const EDUCATION: readonly Education[] = [
   {
     title: 'Full-Stack Web Development Using MEARN',
     institution: 'Information Technology Institute (ITI)',
-    period: '2021',
+    period: 'Aug – Dec 2021',
     detail: 'Intensive code camp, with an e-commerce website as the graduation project.',
   },
   {
