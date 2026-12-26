@@ -93,57 +93,90 @@ export const FEATURED_PROJECTS: readonly Project[] = [
   {
     id: 'dental-clinic-management',
     title: 'Dental Clinic Management System',
-    subtitle: 'A role-aware clinic workflow from appointment scheduling to reception checkout',
+    subtitle: 'One clinic visit, from the appointment to the tooth chart to the reception desk',
     overview:
-      'A bilingual application for a single clinic, connecting appointments, treatment records, and front-desk workflows. It keeps clinical and reception tasks focused on the information each role needs.',
+      'A bilingual application for a single clinic, connecting appointments, treatment records, billing, and the front desk. It runs on the clinic’s own network, and each role sees only the information it needs.',
     problem:
-      'Scheduling, treatment, and payment happen at different points in a clinic visit. The interface needs to connect those steps without making reception staff work through private clinical information.',
+      'Scheduling, treatment, and payment happen at different points in a clinic visit, often on different computers. The interface needs to connect those steps without making reception staff work through private clinical information, and without charging a patient twice.',
     role: 'Independent product development',
     status: 'Actively developed',
     context: 'Single clinic · Windows / private LAN · Arabic and English',
-    stack: ['Angular', 'TypeScript', 'Express', 'SQLite', 'Socket.IO'],
+    stack: ['Angular', 'TypeScript', 'Node.js', 'Express', 'SQLite', 'Socket.IO'],
     decisions: [
       {
         title: 'Design around the handoff to reception',
         approach:
-          'The clinical workflow and reception checkout are separate views of the same visit. Reception receives operational information for the next step, while treatment details stay in the clinical workflow.',
+          'The clinical workflow and reception checkout are separate views of the same visit. The server builds a different response for each role, so diagnoses, visit notes, and the tooth chart are never sent to reception.',
         tradeoff:
           'Separate role-specific views require deliberate API payloads and coordinated status updates, rather than simply hiding fields in the browser.',
       },
       {
+        title: 'Offer the next step, never take it',
+        approach:
+          'The visit form suggests planned treatments, today’s X-rays, and findings from the chart. Nothing is added or charged until the dentist presses it, and charging the same treatment on the same tooth again asks first.',
+        tradeoff:
+          'The dentist confirms a little more on screen, but the bill, the chart, and the plan agree when the visit is finished.',
+      },
+      {
+        title: 'Refuse a save that would erase newer work',
+        approach:
+          'Each patient record carries a version. When two computers edit the same patient, the later save is refused and the current record is loaded. A payment carries its own ID, so a retry does not record it twice.',
+        tradeoff:
+          'A person sometimes has to repeat a small edit, which is safer in a medical record than silently losing one.',
+      },
+      {
         title: 'Treat Arabic and English as complete interfaces',
         approach:
-          'The Angular interface supports both languages and right-to-left layouts, including scheduling, patient workflows, and printing. A local Express service coordinates data shared by clinic users.',
+          'The Angular interface supports both languages and right-to-left layouts, including scheduling, patient workflows, and printing. The Arabic uses the words Egyptian clinics use instead of literal translations.',
         tradeoff:
-          'Each language and role adds a meaningful combination to test. Local operation also means deployment and recovery need attention alongside the interface.',
+          'Each language and role adds a meaningful combination to test. The tooth chart also has to stay left to right inside a mirrored page.',
       },
     ],
     outcomes: [
-      'A linked appointment, treatment, and checkout workflow for clinic staff.',
+      'A linked appointment, treatment, and checkout workflow, with live updates between the clinic’s computers.',
       'Role-specific screens for Admin, Dentist, and Reception, with Arabic and English interfaces.',
-      'Treatment planning, visit records, account review, and local reporting in one application.',
+      'A dentist’s workspace with a tooth chart, gum measurements, treatment plans, prescriptions, and X-ray viewing.',
+      'Billing with receipts, refunds, and corrections that add to the history instead of rewriting it, plus expenses and reports.',
+      'A Windows installer with offline licensing and checked backups.',
+      'Nearly 1,700 automated server, Angular, and browser tests.',
     ],
     reflection:
-      'This product is actively developed. The focus is on validating complete staff journeys and difficult handoffs before adding multi-clinic or cloud-sync scope.',
+      'Walking through whole visits as a dentist changed the product more than adding features did. It showed treatments charged twice, a visit lost when another patient was opened, and patients who never reached the reception list. Each became a design decision with its own tests. The next step is proving it in daily use before adding multi-clinic or cloud-sync scope.',
     attribution:
       'My independently developed clinic application. Demonstration captures contain fictional patients and records.',
     images: [
       {
-        src: '/assets/projects/dental-appointments.webp',
-        previewSrc: '/assets/projects/dental-appointments-card.webp',
-        width: 1265,
-        height: 712,
-        alt: 'Arabic clinic schedule showing appointments for four fictional patients',
+        src: '/assets/projects/dental-chart.webp',
+        previewSrc: '/assets/projects/dental-chart-card.webp',
+        width: 1560,
+        height: 1050,
+        alt: 'Dental chart with color-coded teeth, and tooth 26 open to show decay and a note about sensitivity to cold',
         caption:
-          'The Arabic scheduling view supports the clinic’s daily appointment workflow in a right-to-left layout. All patients and appointments shown are fictional.',
+          'The tooth chart uses color and a short code for each finding, so the meaning does not depend on color alone. This is a fictional patient record.',
       },
       {
-        src: '/assets/projects/dental-chart.webp',
-        width: 1265,
-        height: 712,
-        alt: 'English patient record with dental chart and clinical section tabs for Nour Demo',
+        src: '/assets/projects/dental-visit.webp',
+        width: 1560,
+        height: 980,
+        alt: 'New visit form with a diagnosis, two planned treatments offered as buttons, and an examination and a filling already added',
         caption:
-          'The English patient workspace groups visits, charting, treatment plans, prescriptions, and billing. This is a fictional patient record, shown before clinical findings are entered.',
+          'The visit form offers what is still open in the treatment plan and says what remains. The patient, treatments, and prices are fictional.',
+      },
+      {
+        src: '/assets/projects/dental-checkout.webp',
+        width: 1920,
+        height: 1482,
+        alt: 'Reception board with one waiting patient, one upcoming patient, and one ready for checkout with 800 EGP due',
+        caption:
+          'The same visit as reception sees it: the amount due and the next step, with no diagnosis or chart. All patients and amounts are fictional.',
+      },
+      {
+        src: '/assets/projects/dental-appointments.webp',
+        width: 1920,
+        height: 1227,
+        alt: 'Arabic day schedule laid out right to left, with appointments for four dentists in hourly columns',
+        caption:
+          'The day schedule in Arabic, with one column for each dentist and the hours on the right. All names and appointments are fictional.',
       },
     ],
     evidence: [],
