@@ -2,12 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Abdelmomen Nasreldin | Frontend Engineer | Angular &amp; TypeScript</title>
+    <title>Abdelmomen Nasreldin | Frontend Software Engineer | TypeScript &amp; Angular</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Apply the saved or system theme before first paint; ThemeService takes over after hydration.
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          stored === 'dark' ||
+          (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script>
     <meta
       name="description"
-      content="Frontend engineer at Vodafone Egypt. Angular customer journeys, offline business applications, and previous Angular instruction at NTI."
+      content="Frontend engineer at Vodafone Egypt with almost five years in frontend, specializing in Angular and TypeScript. I work with product, backend, and design teams, and independently build business software from workflow to release."
     />
     <meta name="author" content="Abdelmomen Nasreldin" />
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
@@ -16,34 +29,34 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Abdelmomen Nasreldin | Frontend Engineer | Angular &amp; TypeScript"
+      content="Abdelmomen Nasreldin | Frontend Software Engineer | TypeScript &amp; Angular"
     />
     <meta
       property="og:description"
-      content="Angular customer journeys and independently developed business applications."
+      content="Frontend engineer at Vodafone Egypt with almost five years in frontend, specializing in Angular and TypeScript. I work with product, backend, and design teams, and independently build business software from workflow to release."
     />
     <meta property="og:url" content="https://abdelmomen.dev/" />
     <meta property="og:site_name" content="Abdelmomen Nasreldin" />
     <meta property="og:image" content="https://abdelmomen.dev/assets/social-preview.png" />
     <meta
       property="og:image:alt"
-      content="Abdelmomen Nasreldin — Frontend Engineer | Angular &amp; TypeScript"
+      content="Abdelmomen Nasreldin — Frontend Software Engineer | TypeScript &amp; Angular"
     />
     <meta property="og:locale" content="en_US" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Abdelmomen Nasreldin | Frontend Engineer | Angular &amp; TypeScript"
+      content="Abdelmomen Nasreldin | Frontend Software Engineer | TypeScript &amp; Angular"
     />
     <meta
       name="twitter:description"
-      content="Angular customer journeys and independently developed business applications."
+      content="Frontend engineer at Vodafone Egypt with almost five years in frontend, specializing in Angular and TypeScript. I work with product, backend, and design teams, and independently build business software from workflow to release."
     />
     <meta name="twitter:image" content="https://abdelmomen.dev/assets/social-preview.png" />
     <meta
       name="twitter:image:alt"
-      content="Abdelmomen Nasreldin — Frontend Engineer | Angular &amp; TypeScript"
+      content="Abdelmomen Nasreldin — Frontend Software Engineer | TypeScript &amp; Angular"
     />
     <meta name="robots" content="index,follow" />
 
@@ -59,7 +72,7 @@
         "@type": "Person",
         "name": "Abdelmomen Nasreldin",
         "jobTitle": "Frontend Engineer",
-        "description": "Frontend engineer at Vodafone Egypt. Angular customer journeys, offline business applications, and previous Angular instruction at NTI.",
+        "description": "Frontend engineer at Vodafone Egypt with almost five years in frontend, specializing in Angular and TypeScript. I work with product, backend, and design teams, and independently build business software from workflow to release.",
         "url": "https://abdelmomen.dev/",
         "sameAs": [
           "https://github.com/Abdelmomen-Nasreldin",

@@ -2,10 +2,10 @@ import { SocialLink } from '../models/social-link.model';
 
 export const SITE_CONFIG = {
   name: 'Abdelmomen Nasreldin',
-  title: 'Frontend Engineer | Angular & TypeScript',
-  headline: 'From customer journeys to the tools a business runs on.',
+  title: 'Frontend Software Engineer | TypeScript & Angular',
+  headline: 'Clear interfaces for customer journeys and real business workflows.',
   description:
-    'Frontend engineer at Vodafone Egypt. I build Angular customer journeys and independently develop offline business applications. Previously an Angular instructor at NTI.',
+    'Frontend engineer at Vodafone Egypt with almost five years in frontend, specializing in Angular and TypeScript. I work with product, backend, and design teams, and independently build business software from workflow to release.',
   email: 'abdelmomen.nasr@gmail.com',
   resumeUrl: 'https://drive.google.com/file/d/1kBlHWypnZCXM0XTXVvSGRLDNWaxR78Wy/view?usp=sharing',
   siteUrl: 'https://abdelmomen.dev',

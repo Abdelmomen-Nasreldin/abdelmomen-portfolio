@@ -23,7 +23,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.reload();
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        'https://abdelmomen.dev' + route,
+        'https://abdelmomen.dev' + (route === '/' ? route : route + '/'),
       );
     });
   }
@@ -38,7 +38,7 @@ test('project navigation, history, focus, and metadata update', async ({ page })
     await page.getByRole('link', { name: 'Back to selected work', exact: false }).click();
     await expect(page).toHaveURL(/\/#projects$/);
     await expect(
-      page.getByRole('heading', { name: 'Built for the people using it' }),
+      page.getByRole('heading', { name: 'Business workflows, made clear' }),
     ).toBeFocused();
   }
   await page.getByRole('link', { name: 'Café Manager', exact: true }).click();

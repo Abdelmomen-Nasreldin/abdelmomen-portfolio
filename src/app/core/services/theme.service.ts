@@ -9,7 +9,8 @@ export class ThemeService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
-  // Keep server and client hydration deterministic. The preferred theme is applied after interaction starts.
+  // Keep server and client hydration deterministic. The inline script in index.html paints the
+  // preferred theme before Angular starts; this signal catches up after the first render.
   readonly theme = signal<Theme>('light');
 
   constructor() {
@@ -19,6 +20,16 @@ export class ThemeService {
       const preferredTheme = this.getBrowserTheme();
       this.theme.set(preferredTheme);
       this.applyTheme(preferredTheme);
+
+      // Follow operating-system changes until the visitor picks a theme explicitly.
+      this.document.defaultView
+        ?.matchMedia('(prefers-color-scheme: dark)')
+        .addEventListener('change', (event) => {
+          if (this.getStoredTheme()) return;
+          const systemTheme: Theme = event.matches ? 'dark' : 'light';
+          this.theme.set(systemTheme);
+          this.applyTheme(systemTheme);
+        });
     });
   }
 
@@ -28,6 +39,7 @@ export class ThemeService {
     const next: Theme = this.theme() === 'dark' ? 'light' : 'dark';
     this.theme.set(next);
     this.applyTheme(next);
+    this.setStoredTheme(next);
   }
 
   private getBrowserTheme(): Theme {
@@ -42,7 +54,6 @@ export class ThemeService {
   private applyTheme(theme: Theme): void {
     const root = this.document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
-    this.setStoredTheme(theme);
   }
 
   private getStoredTheme(): Theme | null {

@@ -143,7 +143,8 @@ export class CaseStudy implements OnInit {
   protected readonly project = inject(ActivatedRoute).snapshot.data['project'] as Project;
   private readonly seo = inject(SeoService);
   ngOnInit(): void {
-    const url = `${SITE_CONFIG.siteUrl}/projects/${this.project.id}`;
+    // Trailing slash matches the URL the static host serves without a redirect.
+    const url = `${SITE_CONFIG.siteUrl}/projects/${this.project.id}/`;
     this.seo.update({
       title: `${this.project.title} | ${SITE_CONFIG.name}`,
       description: this.project.overview,

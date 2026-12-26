@@ -42,3 +42,10 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Private notes and job-application documents (never publish)
+/notes
+/.qa
+/output
+/*.pdf
+/*.docx
