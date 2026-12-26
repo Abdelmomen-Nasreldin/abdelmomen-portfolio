@@ -25,6 +25,7 @@ for (const [route, heading] of pages) {
   assert.ok(!html.includes('Senior Frontend Engineer'), 'Consistent positioning');
   if (!route) {
     assert.ok(html.includes('Frontend Software Engineer'), 'Frontend positioning is present');
+    assert.ok(html.includes('Graduate Diploma in Computer Science'), 'Education is prerendered');
   }
   if (route) {
     for (const label of [

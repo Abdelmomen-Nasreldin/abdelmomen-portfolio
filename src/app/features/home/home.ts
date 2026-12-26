@@ -7,12 +7,13 @@ import { Expertise } from './sections/expertise/expertise';
 import { Projects } from './sections/projects/projects';
 import { Timeline } from './sections/timeline/timeline';
 import { Mentorship } from './sections/mentorship/mentorship';
+import { EducationSection } from './sections/education/education';
 import { Contact } from './sections/contact/contact';
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Hero, Trust, Expertise, Projects, Timeline, Mentorship, Contact],
-  template: `<app-hero /><app-trust /><app-projects /><app-timeline /><app-mentorship /><app-expertise /><app-contact />`,
+  imports: [Hero, Trust, Expertise, Projects, Timeline, Mentorship, EducationSection, Contact],
+  template: `<app-hero /><app-trust /><app-projects /><app-timeline /><app-mentorship /><app-education /><app-expertise /><app-contact />`,
 })
 export class Home implements OnInit {
   private readonly seo = inject(SeoService);
