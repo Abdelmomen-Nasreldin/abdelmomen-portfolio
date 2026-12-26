@@ -43,6 +43,7 @@ export const FEATURED_PROJECTS: readonly Project[] = [
       },
     ],
     outcomes: [
+      'More than 10,000 orders recorded since the 2026 rebuild went live in March.',
       'One workflow for orders, payment, customer credit, and printed receipts, in Arabic and English.',
       'Owner tools for the menu, recipes, purchase costs, stock counts, expenses, and profit.',
       'Automatic backups, a checked restore, and upgrades compared table by table on copies of real café data.',
