@@ -35,6 +35,11 @@ for (const [route, heading] of pages) {
   if (!route) {
     assert.ok(html.includes('Frontend Software Engineer'), 'Frontend positioning is present');
     assert.ok(html.includes('Graduate Diploma in Computer Science'), 'Education is prerendered');
+    const certificates = [...doc.querySelectorAll('a[href^="/certificates/"]')];
+    assert.ok(certificates.length, 'A certificate is linked');
+    for (const link of certificates) {
+      assert.ok(existsSync('dist/client' + link.getAttribute('href')), 'Certificate file exists');
+    }
   }
   if (route) {
     for (const label of [

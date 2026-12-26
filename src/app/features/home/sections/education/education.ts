@@ -16,6 +16,17 @@ import { SectionHeading } from '../../../../shared/ui/section-heading/section-he
             <h3 class="mt-2 text-lg font-semibold">{{ item.title }}</h3>
             <p class="mt-1 text-sm text-text-tertiary">{{ item.institution }}</p>
             <p class="mt-3 leading-relaxed text-text-secondary">{{ item.detail }}</p>
+            @if (item.certificateUrl; as url) {
+              <a
+                [href]="url"
+                target="_blank"
+                rel="noopener"
+                class="mt-2 inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-4"
+                >View certificate<span class="sr-only"
+                  >: {{ item.title }} (opens in a new tab)</span
+                ></a
+              >
+            }
           </div>
         }
       </div>

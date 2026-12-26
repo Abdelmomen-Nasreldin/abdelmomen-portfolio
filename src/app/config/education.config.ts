@@ -13,6 +13,7 @@ export const EDUCATION: readonly Education[] = [
     institution: 'Information Technology Institute (ITI)',
     period: 'Aug – Dec 2021',
     detail: 'Intensive code camp, with an e-commerce website as the graduation project.',
+    certificateUrl: '/certificates/iti-mearn.jpg',
   },
   {
     title: 'BEng, Metallurgical and Materials Engineering',
