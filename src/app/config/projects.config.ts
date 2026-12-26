@@ -3,13 +3,13 @@ export const FEATURED_PROJECTS: readonly Project[] = [
   {
     id: 'cafe-manager',
     title: 'Café Manager',
-    subtitle: 'An offline Windows point of sale for an independent café',
+    subtitle: 'An offline Windows point of sale, maintained for a working independent café',
     overview:
-      'A desktop application that brings ordering, customer credit, inventory, and reporting into one local workspace. Built around the daily work of an owner and a cashier.',
+      'A desktop application that brings ordering, customer credit, inventory, expenses, and reporting into one local workspace. In use at a customer café since 2024, and rebuilt in 2026 on Tauri and SQLite.',
     problem:
       'A café needs to keep serving customers when the internet is unavailable. The cashier needs a clear way to assemble orders and record payment, while the owner needs to maintain the menu and understand the business.',
     role: 'Independent product development',
-    status: 'Business application',
+    status: 'In customer use since 2024',
     context: 'Single café · Windows desktop · Local SQLite storage',
     stack: ['Angular', 'TypeScript', 'Tauri', 'Rust', 'SQLite'],
     decisions: [
@@ -27,33 +27,64 @@ export const FEATURED_PROJECTS: readonly Project[] = [
         tradeoff:
           'Working without a cloud service makes local backup, recovery, and Windows-specific testing part of operating the product.',
       },
+      {
+        title: 'Make a repeated click harmless',
+        approach:
+          'Saving an order, taking a payment, or moving stock runs as one database transaction in the Rust host. Each action carries its own ID, so a retry returns the first result instead of creating a second one.',
+        tradeoff:
+          'Business rules live in both TypeScript and Rust, so one change can need Angular, SQLite, and Rust tests.',
+      },
+      {
+        title: 'Correct mistakes without hiding them',
+        approach:
+          'The owner decides how far cashiers can correct their own unpaid orders. Expenses and stock counts are never edited: a mistake is fixed with a reversing entry or a new count.',
+        tradeoff:
+          'A correction takes an extra step and leaves more history to read, but the owner can see what changed and why.',
+      },
     ],
     outcomes: [
-      'A connected workflow for creating orders, recording settlement, and preparing receipts.',
-      'Owner tools for menu maintenance, recipes, ingredient stock, customer credit, and reports.',
-      'A desktop delivery model that does not require a cloud API for daily operation.',
+      'One workflow for orders, payment, customer credit, and printed receipts, in Arabic and English.',
+      'Owner tools for the menu, recipes, purchase costs, stock counts, expenses, and profit.',
+      'Automatic backups, a checked restore, and upgrades compared table by table on copies of real café data.',
+      'More than 1,600 automated tests across Angular, SQLite, and Rust.',
     ],
     reflection:
-      'The next priority is making exceptional situations as clear as the normal sale: correcting a mistake, handling unpaid work, and explaining stock changes.',
+      'The first releases made the normal sale clear. Later ones worked on the exceptions: correcting a mistake, handling unpaid orders, and explaining stock changes. Next is the end of a shift, so the cashier and the owner can agree on the cash in the drawer.',
     attribution:
       'My independently developed application for an independent café. Demonstration captures use fictional data.',
     images: [
       {
         src: '/assets/projects/cafe-order.webp',
         previewSrc: '/assets/projects/cafe-order-card.webp',
-        width: 1536,
-        height: 816,
-        alt: 'Café point of sale with a product menu and a two-item demonstration cart',
+        width: 1920,
+        height: 1227,
+        alt: 'Café point of sale in English with a product menu, a two-item cart, and buttons to place or pay the order',
         caption:
-          'The ordering workspace keeps product selection, quantities, and the running total together. Fictional menu and demonstration order.',
+          'The ordering workspace keeps product selection, quantities, change, and payment together. The menu and prices are fictional.',
       },
       {
-        src: '/assets/projects/cafe-orders.webp',
-        width: 1536,
-        height: 816,
-        alt: 'Café order list showing two fictional pending orders and status filters',
+        src: '/assets/projects/cafe-order-ar.webp',
+        width: 1920,
+        height: 1227,
+        alt: 'The same café order screen in Arabic, with the menu, cart, and navigation laid out right to left',
         caption:
-          'Order tracking separates pending, paid, postponed, and cancelled work, with date and shift filters. All customers and transactions shown are fictional.',
+          'The same order in Arabic. The whole layout is mirrored for right-to-left reading, not only the text.',
+      },
+      {
+        src: '/assets/projects/cafe-profit.webp',
+        width: 1920,
+        height: 912,
+        alt: 'Profit report that takes item costs, stock losses, and expenses away from sales, beside cash spent and stock value',
+        caption:
+          'The owner’s profit report shows each step from sales to operating profit, and keeps cash spent on stock separate. All figures are fictional.',
+      },
+      {
+        src: '/assets/projects/cafe-stock-count.webp',
+        width: 1920,
+        height: 1232,
+        alt: 'Stock count results listing expected and counted quantities, with four shortages marked in red',
+        caption:
+          'Count results compare expected stock with what was on the shelf and value each difference at cost. All quantities are fictional.',
       },
     ],
     evidence: [],
@@ -61,9 +92,9 @@ export const FEATURED_PROJECTS: readonly Project[] = [
   {
     id: 'dental-clinic-management',
     title: 'Dental Clinic Management System',
-    subtitle: 'From appointment scheduling to reception checkout',
+    subtitle: 'A role-aware clinic workflow from appointment scheduling to reception checkout',
     overview:
-      'A bilingual application for a single clinic, connecting appointments, treatment records, and front-desk workflows. Different roles see the information relevant to their work.',
+      'A bilingual application for a single clinic, connecting appointments, treatment records, and front-desk workflows. It keeps clinical and reception tasks focused on the information each role needs.',
     problem:
       'Scheduling, treatment, and payment happen at different points in a clinic visit. The interface needs to connect those steps without making reception staff work through private clinical information.',
     role: 'Independent product development',
