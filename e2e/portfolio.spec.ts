@@ -1,6 +1,11 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const routes = ['/', '/projects/cafe-manager', '/projects/dental-clinic-management'];
+const routes = [
+  '/',
+  '/projects/cafe-manager',
+  '/projects/dental-clinic-management',
+  '/projects/captain-nasr',
+];
 for (const theme of ['light', 'dark'] as const) {
   for (const route of routes) {
     test(theme + ' accessibility and direct route: ' + route, async ({ page }) => {
@@ -30,7 +35,7 @@ for (const theme of ['light', 'dark'] as const) {
 }
 test('project navigation, history, focus, and metadata update', async ({ page }) => {
   await page.goto('/');
-  const titles = ['Café Manager', 'Dental Clinic Management System'];
+  const titles = ['Café Manager', 'Dental Clinic Management System', 'Captain Nasr'];
   for (const title of titles) {
     await page.getByRole('link', { name: title, exact: true }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);

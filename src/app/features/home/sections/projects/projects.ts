@@ -13,7 +13,7 @@ import { ProjectCard } from '../../../../shared/ui/project-card/project-card';
       <app-section-heading
         label="Selected work"
         heading="Business workflows, made clear"
-        subheading="Two independently developed applications. Each case study explains the workflow, my ownership, and the interface decisions behind it."
+        subheading="Three independently developed applications. Each case study explains the workflow, my ownership, and the interface decisions behind it."
       />
 
       <div class="grid gap-6 lg:grid-cols-1">

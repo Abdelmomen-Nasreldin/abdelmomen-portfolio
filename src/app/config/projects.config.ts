@@ -181,4 +181,105 @@ export const FEATURED_PROJECTS: readonly Project[] = [
     ],
     evidence: [],
   },
+  {
+    id: 'captain-nasr',
+    title: 'Captain Nasr',
+    subtitle: 'Online coaching in Arabic, from choosing a package to the weekly check-in',
+    overview:
+      'A coaching product for an Egyptian fitness coach, in three parts: a public website, a client app, and a dashboard for the coach. Live since November 2026, with paying clients.',
+    problem:
+      'The coach was sending clients their workouts on WhatsApp every day, and clients pay by Vodafone Cash or InstaPay transfer. The product needs to sell a package, deliver the program, and keep the weekly follow-up in one place. It also has to keep working in a gym with a weak signal.',
+    role: 'Independent product development',
+    status: 'Live with paying clients',
+    context: 'One fitness coach · Web and phone browser · Arabic, right to left',
+    stack: [
+      'Next.js',
+      'React Native',
+      'Expo',
+      'TypeScript',
+      'Tailwind CSS',
+      'Supabase',
+      'PostgreSQL',
+    ],
+    decisions: [
+      {
+        title: 'Fit the way clients already pay',
+        approach:
+          'The client transfers the price, then uploads the receipt. When the coach approves it, a ready-made program opens by itself. A rejected receipt comes back with the reason, and the client can send another one for the same package.',
+        tradeoff:
+          'Clients keep a payment method they know, but every payment waits for the coach to look at it.',
+      },
+      {
+        title: 'Keep the workout going without a signal',
+        approach:
+          'Logged sets are kept on the phone, and a finished workout uploads when the connection returns. Each workout carries its own ID, so a retry does not save it twice.',
+        tradeoff:
+          'The browser version downloads all of its screens on the first visit, because a screen fetched later would be missing without a signal.',
+      },
+      {
+        title: 'Let the database enforce the rules',
+        approach:
+          'Row-level security in PostgreSQL opens programs and meal plans only during a paid subscription. The price of an order always comes from the database, so an edited request cannot change what a client owes.',
+        tradeoff:
+          'These rules live in SQL, away from the interface code, so they need their own suite of about 500 database tests.',
+      },
+      {
+        title: 'Write the client app once',
+        approach:
+          'The client app is one React Native codebase, built with Expo. Clients use it in the phone browser and can add it to the home screen. The same code also builds as an Android app.',
+        tradeoff:
+          'The browser version has no push notifications, so clients get each notice by email instead.',
+      },
+    ],
+    outcomes: [
+      'Live since November 2026, selling ready-made programs and online coaching to paying clients.',
+      'A workout player with set logging, last session’s numbers, exercise swaps, a rest timer, and a summary at the end.',
+      'Meal plans with equal-calorie swaps, and weekly check-ins with progress charts and the coach’s replies.',
+      'A dashboard for payments, clients, packages, programs, and meal plans that also works on the coach’s phone.',
+      'A public website with a calorie calculator that sends interested visitors to the coach.',
+      'More than 800 automated unit, database, and browser tests, run on every pull request.',
+    ],
+    reflection:
+      'Using the app as a trainee, one step at a time, found problems the tests had missed. Losing the signal could turn the screen black, and a list that failed to load looked like an empty one. Both are fixed. Next is helping new clients get from payment to their first workout.',
+    attribution:
+      'My independently developed application for the Captain Nasr coaching brand. The website and the client app are in Arabic. Demonstration captures use fictional clients.',
+    images: [
+      {
+        src: '/assets/projects/nasr-app.webp',
+        previewSrc: '/assets/projects/nasr-app-card.webp',
+        width: 1920,
+        height: 1266,
+        alt: 'Three phone screens in Arabic: a workout with a rest timer, a meal plan with food swaps, and weight and waist charts',
+        caption:
+          'The client app: logging sets during a workout, swapping a food for the same calories, and following progress. The client and all figures are fictional.',
+      },
+      {
+        src: '/assets/projects/nasr-payments.webp',
+        width: 1920,
+        height: 720,
+        alt: 'Payments waiting for review, with two receipts and buttons to approve or reject each one',
+        caption:
+          'The coach checks each receipt against the package price, then approves it or rejects it with a reason. The clients and receipts are fictional.',
+      },
+      {
+        src: '/assets/projects/nasr-client.webp',
+        width: 1920,
+        height: 1265,
+        alt: 'A client’s page with a falling weight chart and six weekly check-ins, one of them waiting for a reply',
+        caption:
+          'A client’s page keeps the weight chart, the weekly check-ins, and the coach’s replies together. This is a fictional client.',
+      },
+      {
+        src: '/assets/projects/nasr-program.webp',
+        width: 1920,
+        height: 1265,
+        alt: 'Program builder with two workout days side by side, listing exercises with sets, reps, rest, and weight increases',
+        caption:
+          'The program builder sets the sets, reps, rest, and weight increase for each exercise. Clients who buy the package get a copy.',
+      },
+    ],
+    evidence: [
+      { label: 'Visit the live website (in Arabic)', url: 'https://captainnasr.abdelmomen.dev' },
+    ],
+  },
 ];

@@ -5,6 +5,7 @@ const pages = [
   ['', 'Abdelmomen Nasreldin'],
   ['projects/cafe-manager', 'Café Manager'],
   ['projects/dental-clinic-management', 'Dental Clinic Management System'],
+  ['projects/captain-nasr', 'Captain Nasr'],
 ];
 const titles = new Set();
 for (const [route, heading] of pages) {
@@ -79,5 +80,5 @@ assert.ok(
   'Manifest references icon',
 );
 console.log(
-  'Verified three content pages, full static case studies, metadata, images, sitemap, and 404.',
+  'Verified four content pages, full static case studies, metadata, images, sitemap, and 404.',
 );

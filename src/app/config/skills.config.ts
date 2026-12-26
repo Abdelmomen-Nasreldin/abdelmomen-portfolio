@@ -12,8 +12,9 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
   },
   {
     title: 'Supporting product work',
-    skills: ['Express', 'SQLite', 'Tauri', 'REST APIs'],
-    description: 'Local services and desktop integration for my independent business applications.',
+    skills: ['Express', 'SQLite', 'Tauri', 'REST APIs', 'Next.js', 'React Native', 'PostgreSQL'],
+    description:
+      'Local services, desktop integration, and a React web and phone app for my independent projects.',
   },
   {
     title: 'Working practices',
