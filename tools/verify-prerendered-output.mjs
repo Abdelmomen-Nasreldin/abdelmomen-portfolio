@@ -22,6 +22,15 @@ for (const [route, heading] of pages) {
   assert.ok(!titles.has(doc.title), 'Unique titles');
   titles.add(doc.title);
   assert.ok(doc.querySelector('script[type="application/ld+json"]'));
+  const preloads = [...doc.querySelectorAll('link[rel="modulepreload"]')];
+  assert.ok(preloads.length, route + ': scripts are preloaded');
+  for (const link of preloads) {
+    assert.match(
+      link.getAttribute('href'),
+      /^\//,
+      route + ': preload address starts at the site root',
+    );
+  }
   assert.ok(!html.includes('Senior Frontend Engineer'), 'Consistent positioning');
   if (!route) {
     assert.ok(html.includes('Frontend Software Engineer'), 'Frontend positioning is present');
